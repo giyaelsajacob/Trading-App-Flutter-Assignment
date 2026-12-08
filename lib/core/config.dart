@@ -1,4 +1,5 @@
 /// App-wide tunables. Change these to adjust the mock market.
+library;
 
 /// Default number of price ticks per second **per stock** produced by the
 /// mock feed. With 10 stocks, 2.0 means ~20 ticks/second in total.

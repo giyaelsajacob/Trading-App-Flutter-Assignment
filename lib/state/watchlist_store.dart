@@ -72,13 +72,18 @@ class WatchlistStore extends ChangeNotifier {
     _changed();
   }
 
-  void addSymbol(String id, String symbol) {
+  /// Adds [symbol] at the end, or at index [at] (used by "Undo remove").
+  /// Adding a symbol that is already in the list does nothing.
+  void addSymbol(String id, String symbol, {int? at}) {
     if (!kStocksBySymbol.containsKey(symbol)) {
       throw ArgumentError.value(symbol, 'symbol', 'Unknown stock');
     }
-    _replace(id, (w) => w.symbols.contains(symbol)
-        ? w
-        : w.copyWith(symbols: [...w.symbols, symbol]));
+    _replace(id, (w) {
+      if (w.symbols.contains(symbol)) return w;
+      final symbols = [...w.symbols];
+      symbols.insert((at ?? symbols.length).clamp(0, symbols.length), symbol);
+      return w.copyWith(symbols: symbols);
+    });
   }
 
   void removeSymbol(String id, String symbol) {
