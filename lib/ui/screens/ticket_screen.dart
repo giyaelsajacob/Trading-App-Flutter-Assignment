@@ -192,7 +192,11 @@ class _TicketScreenState extends State<TicketScreen> {
                                   ? formatInr(portfolio.balancePaise)
                                   : '$held',
                             ),
-                            if (_side == OrderSide.buy && check.valuePaise != null)
+                            // Only meaningful when the buy is affordable;
+                            // otherwise the error below explains the gap.
+                            if (_side == OrderSide.buy &&
+                                check.valuePaise != null &&
+                                check.valuePaise! <= portfolio.balancePaise)
                               _InfoRow(
                                 'Balance after',
                                 formatInr(portfolio.balancePaise -

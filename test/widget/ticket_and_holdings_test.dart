@@ -59,6 +59,12 @@ void main() {
     await tester.pump();
     expect(find.byKey(const ValueKey('orderError')), findsOneWidget);
     expect(find.textContaining('Insufficient balance'), findsOneWidget);
+    expect(find.text('Balance after'), findsNothing); // never negative
+    await tester.enterText(_qty, '1');
+    await tester.pump();
+    expect(find.text('Balance after'), findsOneWidget);
+    await tester.enterText(_qty, '100000');
+    await tester.pump();
     expect(_submit(tester).onPressed, isNull);
 
     await tester.tap(find.text('SELL'));
