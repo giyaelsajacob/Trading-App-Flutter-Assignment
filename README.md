@@ -8,6 +8,24 @@ prices come from a mock market feed inside the app, and everything
 Stocks: RELIANCE, TCS, INFY, HDFCBANK, ICICIBANK, SBIN, ITC, LT, BHARTIARTL,
 AXISBANK.
 
+## Screenshots
+
+| Watchlist | Markets (live flash) | Holdings | Wallet & orders |
+| --- | --- | --- | --- |
+| ![Watchlist](screenshots/watchlist.png) | ![Markets](screenshots/markets.png) | ![Holdings](screenshots/holdings.png) | ![Wallet and orders](screenshots/wallet.png) |
+
+| Buy ticket | Fractional qty rejected | Insufficient balance | Order confirmation |
+| --- | --- | --- | --- |
+| ![Ticket](screenshots/ticket.png) | ![Fractional quantity error](screenshots/ticket_error.png) | ![Insufficient balance](screenshots/ticket_insufficient.png) | ![Confirmation](screenshots/confirmation.png) |
+
+| Empty watchlist | Stock picker | Feed settings (tick rate) | Dark mode |
+| --- | --- | --- | --- |
+| ![Empty watchlist](screenshots/watchlist_empty.png) | ![Stock picker](screenshots/stock_picker.png) | ![Feed settings](screenshots/feed_settings.png) | ![Holdings, dark](screenshots/holdings_dark.png) |
+
+> Captured from the web build in a phone-sized viewport (412×892) while the
+> mock feed was running; the green/red boxes are price-change flashes. The
+> orders were placed through the app itself. Android renders the same widgets.
+
 ## Run it
 
 Requires Flutter **stable** (built with Flutter 3.41 / Dart 3.11). No extra
